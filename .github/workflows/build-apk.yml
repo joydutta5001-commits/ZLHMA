@@ -21,7 +21,7 @@ jobs:
           if [ ! -d "android" ]; then
             flutter create --platforms=android --org com.zlhma.app --project-name pure_zlhma_app .
           fi
-      - name: Align Gradle & AGP for Java 17
+      - name: Align Gradle, AGP & Kotlin for Java 17
         working-directory: android
         run: |
           if [ -f "gradle/wrapper/gradle-wrapper.properties" ]; then
@@ -29,8 +29,11 @@ jobs:
           fi
           if [ -f "settings.gradle" ]; then
             sed -i 's/com\.android\.application" version "[0-9.]*"/com.android.application" version "8.5.2"/g' settings.gradle
+            sed -i 's/org\.jetbrains\.kotlin\.android" version "[0-9.]*"/org.jetbrains.kotlin.android" version "1.9.24"/g' settings.gradle
           fi
           if [ -f "build.gradle" ]; then
+            sed -i "s/<latest-version>/1.9.24/g" build.gradle
+            sed -i "s/ext\.kotlin_version\s*=\s*['\"][^'\"]*['\"]/ext.kotlin_version = '1.9.24'/g" build.gradle
             sed -i 's/com\.android\.tools\.build:gradle:[0-9.]*/com.android.tools.build:gradle:8.5.2/g' build.gradle
           fi
       - run: flutter pub get
