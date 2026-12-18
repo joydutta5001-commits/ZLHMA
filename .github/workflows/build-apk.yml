@@ -15,7 +15,7 @@ jobs:
       - name: Ensure Android project exists
         run: |
           if [ ! -d "android" ]; then
-            flutter create --platforms=android --org com.zlhma.app .
+            flutter create --platforms=android --org com.zlhma.app --project-name pure_zlhma_app .
           fi
       - run: flutter pub get
       - run: flutter build apk --release
